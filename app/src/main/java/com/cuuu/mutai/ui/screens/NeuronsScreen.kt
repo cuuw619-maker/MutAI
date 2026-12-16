@@ -61,13 +61,13 @@ fun NeuronsScreen() {
     val accuracy = network.accuracy(Datasets.xor)
 
     fun changeWeight(index: Int, value: Float) {
-        val copy = network.copy()
+        val copy = network.deepCopy()
         copy.layers[layerIndex].neurons[neuronIndex].weights[index] = value
         network = copy
     }
 
     fun changeBias(value: Float) {
-        val copy = network.copy()
+        val copy = network.deepCopy()
         copy.layers[layerIndex].neurons[neuronIndex].bias = value
         network = copy
     }
@@ -142,7 +142,7 @@ fun NeuronsScreen() {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(
                 onClick = {
-                    val copy = network.copy()
+                    val copy = network.deepCopy()
                     copy.randomize()
                     network = copy
                     status = "Веса случайны — сеть почти наверняка ошибается"
@@ -172,7 +172,7 @@ fun NeuronsScreen() {
             onClick = {
                 scope.launch {
                     running = true
-                    val copy = network.copy()
+                    val copy = network.deepCopy()
                     val before = copy.accuracy(Datasets.xor)
                     val report = withContext(Dispatchers.Default) {
                         copy.train(Datasets.xor, epochs = 900, learningRate = 0.5f)

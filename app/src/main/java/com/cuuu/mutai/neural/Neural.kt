@@ -44,14 +44,14 @@ data class Neuron(val weights: FloatArray, var bias: Float) {
 
     fun output(inputs: FloatArray, activation: Activation): Float = activation.f(sum(inputs))
 
-    fun copy(): Neuron = Neuron(weights.copyOf(), bias)
+    fun deepCopy(): Neuron = Neuron(weights.copyOf(), bias)
 }
 
 /** Слой нейронов с общей функцией активации. */
 data class Layer(val neurons: List<Neuron>, val activation: Activation) {
     val size: Int get() = neurons.size
 
-    fun copy(): Layer = Layer(neurons.map { it.copy() }, activation)
+    fun deepCopy(): Layer = Layer(neurons.map { it.deepCopy() }, activation)
 
     companion object {
         fun random(size: Int, inputCount: Int, activation: Activation, random: Random): Layer =
@@ -100,7 +100,7 @@ class NeuralNetwork(val layers: List<Layer>) {
 
     fun predict(input: FloatArray): FloatArray = forward(input).activations.last()
 
-    fun copy(): NeuralNetwork = NeuralNetwork(layers.map { it.copy() })
+    fun deepCopy(): NeuralNetwork = NeuralNetwork(layers.map { it.deepCopy() })
 
     fun randomize(seed: Long = System.currentTimeMillis()) {
         val random = Random(seed)
