@@ -50,10 +50,12 @@ jobs:
         run: gradle :app:assembleRelease --no-daemon --stacktrace
 
       - name: Verify signature (одинаковая подпись всех сборок)
+        shell: bash
         run: |
           APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
           echo "APK: $APK"
-          keytool -printcert -jarfile "$APK" | grep -E 'Owner:|SHA256:' | head -4
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$APK" \
+            | grep -E 'Signer #1 certificate (DN|SHA-256 digest)'
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
