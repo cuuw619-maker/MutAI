@@ -41,7 +41,7 @@ app/src/main/java/com/cuuu/mutai/
 
 GitHub Actions при каждом push в `main` собирает release APK, загружает его как **artifact** и создаёт **Release** с APK вложением.
 
-Локально (Android Studio или Gradle 9.3.0 + Android SDK 37):
+Локально (Android Studio или Gradle 8.14.3 + Android SDK 36):
 
 ```sh
 gradle :app:assembleRelease
