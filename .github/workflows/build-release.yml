@@ -29,22 +29,22 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Android SDK packages (API 36)
+      - name: Android SDK packages (API 37)
         shell: bash
         run: |
           SDKMGR=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager 2>/dev/null | head -1)
           echo "sdkmanager: $SDKMGR"
           if [ -n "$SDKMGR" ]; then
             yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
-            "$SDKMGR" "platforms;android-36" "build-tools;36.0.0"
+            "$SDKMGR" "platforms;android-37" "build-tools;37.0.0"
           else
             echo "sdkmanager not found — using preinstalled SDK"
           fi
 
-      - name: Gradle 8.14.3
+      - name: Gradle 9.3.0
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.14.3
+          gradle-version: 9.3.0
 
       - name: Build release APK
         run: gradle :app:assembleRelease --no-daemon --stacktrace
